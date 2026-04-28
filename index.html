@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>រៀនជាមួយគ្នា 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Noto Sans Khmer',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(160deg,#fff9f0 0%,#fce4ec 50%,#e8f5e9 100%);
+  background-attachment:fixed;
+  color:#333;
+  user-select:none;-webkit-user-select:none;
+  overscroll-behavior:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ── Header ── */
+header{
+  background:linear-gradient(135deg,#ff6b6b,#ff9f40);
+  padding:14px 18px 12px;
+  text-align:center;
+  box-shadow:0 4px 20px rgba(255,107,107,.35);
+  position:sticky;top:0;z-index:100;
+}
+.app-title{
+  font-size:24px;font-weight:900;color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.2);
+  margin-bottom:10px;letter-spacing:.5px;
+}
+.mode-strip{
+  display:inline-flex;background:rgba(255,255,255,.25);
+  border-radius:50px;padding:4px;gap:4px;
+}
+.mode-btn{
+  padding:9px 20px;border:none;border-radius:50px;cursor:pointer;
+  font-family:'Noto Sans Khmer',sans-serif;font-size:15px;font-weight:700;
+  color:rgba(255,255,255,.9);background:transparent;transition:all .25s;white-space:nowrap;
+}
+.mode-btn.active{background:#fff;color:#ff6b6b;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+
+/* ── Main layout ── */
+main{padding:16px;max-width:580px;margin:0 auto}
+
+/* ── Game tabs ── */
+.game-tabs{
+  display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;
+  scrollbar-width:none;
+}
+.game-tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:10px 14px;background:#fff;border:3px solid #eee;border-radius:16px;
+  cursor:pointer;font-family:'Noto Sans Khmer',sans-serif;
+  font-size:13px;font-weight:700;color:#777;
+  box-shadow:0 3px 10px rgba(0,0,0,.07);transition:all .2s;
+}
+.tab-btn .ti{font-size:22px}
+.tab-btn.active{
+  background:#ff6b6b;color:#fff;border-color:#ff6b6b;
+  transform:translateY(-3px);box-shadow:0 6px 20px rgba(255,107,107,.4);
+}
+
+/* ── Game card ── */
+.game-card{
+  background:#fff;border-radius:24px;padding:22px 18px;
+  box-shadow:0 8px 32px rgba(0,0,0,.07);min-height:400px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.game-title{font-size:19px;font-weight:700;color:#444;margin-bottom:2px;text-align:center}
+.game-hint{font-size:13px;color:#bbb;margin-bottom:12px;text-align:center}
+
+/* ── Score stars ── */
+.stars-row{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.sstar{font-size:26px;opacity:.2;transition:all .3s}
+.sstar.on{opacity:1;animation:popStar .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes popStar{
+  0%{transform:scale(0) rotate(-20deg)}
+  60%{transform:scale(1.4) rotate(10deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+
+/* ── Letters ── */
+.letters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}
+.lbtn{
+  aspect-ratio:1;border:none;border-radius:14px;cursor:pointer;
+  font-family:'Noto Sans Khmer',sans-serif;font-size:28px;font-weight:900;
+  color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .12s;
+}
+.lbtn:active{transform:scale(.88)}
+.lbtn.pop{animation:popBtn .35s cubic-bezier(.36,.07,.19,.97)}
+@keyframes popBtn{
+  0%{transform:scale(1)}40%{transform:scale(1.35)}70%{transform:scale(.93)}100%{transform:scale(1)}
+}
+.letter-show{
+  width:100%;font-size:62px;text-align:center;min-height:85px;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .25s;margin-bottom:6px;
+}
+
+/* ── Quiz ── */
+.q-fresh{animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-sub{font-size:17px;font-weight:700;color:#555;margin-bottom:6px;text-align:center}
+.q-display{
+  font-size:76px;line-height:1.25;text-align:center;
+  min-height:105px;display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:6px;margin:4px 0 8px;width:100%;
+}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:6px}
+.cbtn{
+  padding:17px 10px;border:none;border-radius:18px;cursor:pointer;
+  font-family:'Noto Sans Khmer',sans-serif;font-size:23px;font-weight:700;
+  color:#fff;box-shadow:0 5px 15px rgba(0,0,0,.12);transition:transform .12s;
+  min-height:68px;
+}
+.cbtn:active{transform:scale(.94)}
+.cbtn.correct-flash{animation:cFlash .5s ease}
+.cbtn.wrong-flash{animation:wFlash .45s ease}
+.cbtn.show-correct{background:#27ae60!important;transform:scale(1.06)!important}
+.cbtn.disabled{pointer-events:none;opacity:.65}
+@keyframes cFlash{
+  0%,100%{filter:none}
+  50%{filter:brightness(1.35);background:#27ae60!important}
+}
+@keyframes wFlash{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-9px)}40%{transform:translateX(9px)}
+  60%{transform:translateX(-6px)}80%{transform:translateX(5px)}
+}
+
+/* ── Color circle ── */
+.color-circle{
+  width:145px;height:145px;border-radius:50%;
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+  margin:6px auto;border:6px solid #fff;
+}
+
+/* ── Shape ── */
+.shape-wrap svg{display:block;margin:8px auto;width:135px;height:135px}
+
+/* ── Animal ── */
+.animal-big{
+  font-size:96px;text-align:center;margin:6px 0;
+  animation:floatAni 2.4s ease-in-out infinite;display:block;
+}
+@keyframes floatAni{
+  0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}
+}
+
+/* ── Star burst overlay ── */
+#burst{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.sp{
+  position:absolute;font-size:26px;left:50%;top:40%;
+  animation:spFly 1.1s cubic-bezier(.25,.46,.45,.94) forwards;
+}
+@keyframes spFly{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:1}
+  100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.4) rotate(var(--rot));opacity:0}
+}
+
+/* ── Correct banner ── */
+#banner{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:#27ae60;color:#fff;font-size:38px;font-weight:900;
+  padding:18px 36px;border-radius:22px;z-index:9000;
+  box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center;
+  transition:transform .2s cubic-bezier(.17,.67,.35,1.2);white-space:nowrap;
+}
+#banner.show{transform:translate(-50%,-50%) scale(1)}
+
+/* ── Celebration ── */
+#celebration{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.55);z-index:9998;
+  align-items:center;justify-content:center;
+}
+#celebration.show{display:flex}
+.celeb-card{
+  background:#fff;border-radius:28px;padding:36px 32px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center;max-width:300px;
+}
+.celeb-em{font-size:78px;animation:cBounce .6s ease infinite alternate;display:block;margin-bottom:14px}
+@keyframes cBounce{0%{transform:scale(1)}100%{transform:scale(1.18)}}
+.celeb-title{font-size:28px;font-weight:900;color:#ff6b6b;margin-bottom:6px}
+.celeb-sub{font-size:15px;color:#999;margin-bottom:22px;font-family:sans-serif}
+.celeb-btn{
+  padding:15px 30px;background:#ff6b6b;color:#fff;border:none;border-radius:50px;
+  font-family:'Noto Sans Khmer',sans-serif;font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 20px rgba(255,107,107,.4);
+}
+
+/* ── Parent cards ── */
+.parent-head{font-size:21px;font-weight:700;text-align:center;margin-bottom:14px;color:#444}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:400px){.cards-grid{grid-template-columns:1fr}}
+.pcard{
+  background:#fff;border-radius:20px;padding:17px;
+  box-shadow:0 6px 24px rgba(0,0,0,.08);position:relative;overflow:hidden;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:var(--ac);border-radius:20px 20px 0 0;
+}
+.pcard-icon{font-size:34px;margin-bottom:7px;display:block}
+.pcard-tkm{font-size:17px;font-weight:700;margin-bottom:2px}
+.pcard-ten{font-size:12px;color:#bbb;margin-bottom:9px;font-family:sans-serif}
+.pcard-km{font-size:13px;line-height:1.75;color:#555;margin-bottom:9px}
+.pcard-en{
+  font-size:12px;line-height:1.6;color:#888;
+  font-family:sans-serif;padding-top:9px;border-top:1px solid #eee;
+}
+
+@media(max-width:480px){
+  .q-display{font-size:58px}
+  .cbtn{font-size:20px;padding:14px 8px;min-height:60px}
+  .lbtn{font-size:24px}
+  .animal-big{font-size:80px}
+}
+</style>
+</head>
+<body>
+
+<div id="burst"></div>
+<div id="banner">ពូកែ! 🎉</div>
+
+<div id="celebration">
+  <div class="celeb-card">
+    <span class="celeb-em">🏆</span>
+    <div class="celeb-title">ពូកែណាស់!</div>
+    <div class="celeb-sub">You got 5 stars! Amazing!</div>
+    <button class="celeb-btn" onclick="continueGame()">▶ លេងម្ដងទៀត</button>
+  </div>
+</div>
+
+<header>
+  <div class="app-title">🌟 រៀនជាមួយគ្នា 🌟</div>
+  <div class="mode-strip">
+    <button class="mode-btn active" id="btn-child" onclick="setMode('child')">👶 កូន</button>
+    <button class="mode-btn" id="btn-parent" onclick="setMode('parent')">👨‍👩‍👧 ឪពុកម្តាយ</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<script>
+/* ================================================================
+   DATA
+================================================================ */
+const LC = ['#ff6b6b','#ff9f40','#ffc947','#6bcb77','#4ecdc4','#74b9ff','#c589e8','#fd79a8','#00b894','#e17055'];
+const CC = ['#e74c3c','#2980b9','#27ae60','#e67e22']; // choice button colors
+
+const LETTERS = ['ក','ខ','គ','ឃ','ង','ច','ឆ','ជ','ឈ','ញ','ដ','ឋ','ឌ','ឍ','ណ','ត','ថ','ទ','ធ','ន','ប','ផ','ព','ភ','ម','យ','រ','ល','វ','ស','ហ','ឡ','អ'];
+
+const NUMS = [
+  {d:'១',w:'មួយ',v:1},
+  {d:'២',w:'ពីរ', v:2},
+  {d:'៣',w:'បី',  v:3},
+  {d:'៤',w:'បួន',v:4},
+  {d:'៥',w:'ប្រាំ',v:5},
+];
+const FRUITS = ['🍎','🍊','🍋','🍇','🍓','🍑','🍌','🍉','🍒','🥭'];
+
+const COLORS = [
+  {km:'ក្រហម', en:'Red',    hex:'#e74c3c'},
+  {km:'ខៀវ',   en:'Blue',   hex:'#2980b9'},
+  {km:'បៃតង', en:'Green',  hex:'#27ae60'},
+  {km:'លឿង',  en:'Yellow', hex:'#f1c40f'},
+  {km:'ទឹកក្រូច',en:'Orange',hex:'#e67e22'},
+  {km:'ស្វាយ', en:'Purple', hex:'#8e44ad'},
+  {km:'ផ្កាឈូក',en:'Pink',  hex:'#e91e8c'},
+  {km:'ខ្មៅ',  en:'Black',  hex:'#2c3e50'},
+];
+
+const SHAPES = [
+  {km:'រាងមូល',  en:'Circle',
+   svg:c=>`<circle cx="70" cy="70" r="60" fill="${c}"/>`},
+  {km:'ការ៉េ',   en:'Square',
+   svg:c=>`<rect x="10" y="10" width="120" height="120" rx="10" fill="${c}"/>`},
+  {km:'ត្រីកោណ', en:'Triangle',
+   svg:c=>`<polygon points="70,8 132,132 8,132" fill="${c}"/>`},
+  {km:'ចតុកោណ', en:'Rectangle',
+   svg:c=>`<rect x="5" y="30" width="130" height="82" rx="10" fill="${c}"/>`},
+  {km:'ផ្កាយ',   en:'Star',
+   svg:c=>`<polygon points="70,5 83,48 130,48 93,75 107,122 70,95 33,122 47,75 10,48 57,48" fill="${c}"/>`},
+  {km:'បេះដូង',  en:'Heart',
+   svg:c=>`<path d="M70,108 C70,108 10,68 10,36 Q10,8 38,8 Q58,8 70,28 Q82,8 102,8 Q130,8 130,36 Q130,68 70,108 Z" fill="${c}"/>`},
+];
+
+const ANIMALS = [
+  {e:'🐘',km:'ដំរី',   en:'Elephant'},
+  {e:'🐒',km:'ស្វា',   en:'Monkey'},
+  {e:'🐊',km:'ក្រពើ', en:'Crocodile'},
+  {e:'🐯',km:'ខ្លា',   en:'Tiger'},
+  {e:'🐍',km:'ពស់',   en:'Snake'},
+  {e:'🐟',km:'ត្រី',   en:'Fish'},
+  {e:'🐸',km:'កង្កែប',en:'Frog'},
+  {e:'🐃',km:'ក្របី',  en:'Buffalo'},
+  {e:'🐢',km:'អណ្ដើក',en:'Turtle'},
+  {e:'🐦',km:'បក្សី',  en:'Bird'},
+  {e:'🦆',km:'ទា',    en:'Duck'},
+  {e:'🐓',km:'មាន់',   en:'Chicken'},
+];
+
+const PCARDS = [
+  {icon:'😴',tkm:'ការគេង',ten:'Sleep',ac:'#9b59b6',
+   km:'កុមារ អាយុ ២-៣ ឆ្នាំ ត្រូវការ ១១-១៤ ម៉ោង ក្នុងមួយថ្ងៃ។ បង្កើត ទម្លាប់ ចុងថ្ងៃ ដូចជា ងូតទឹក អានរឿង ហើយ ក្រែងលក់ ។',
+   en:'Toddlers need 11–14 hours of sleep daily. Build a calming bedtime routine: bath, story, then cuddles.'},
+  {icon:'🗣️',tkm:'ភាសា',ten:'Language',ac:'#3498db',
+   km:'និយាយ ច្រៀង និង អានរឿង ជូនកូន រៀងរាល់ថ្ងៃ។ ចង្អុលទៅ វត្ថុ ហើយ ប្រាប់ ឈ្មោះ របស់វា ។',
+   en:'Talk, sing, and read to your child every day. Point to objects and name them. Ask simple questions.'},
+  {icon:'🎲',tkm:'ការលេង',ten:'Play',ac:'#e67e22',
+   km:'ការលេង ជារបៀប ដែលកុមារ ចូលរៀន! ផ្តល់ ប្លុក គូររូប ។ ចូលលេង ជាមួយ ពួកគេ ។',
+   en:'Play is how toddlers learn! Offer blocks and drawing materials. Get on the floor and play together.'},
+  {icon:'🥗',tkm:'អាហារ',ten:'Food',ac:'#27ae60',
+   km:'ផ្តល់ អាហារ ចម្រុះ។ កុំ បង្ខំ ការញ៉ាំ។ កំណត់ ស្ករ និង ប្រៃ ។',
+   en:'Offer a variety of foods. Never force eating. Keep mealtimes calm. Limit sugar and salt.'},
+  {icon:'📱',tkm:'ពេលវេលាអេក្រង់',ten:'Screen Time',ac:'#e74c3c',
+   km:'កំណត់ ១ ម៉ោង ក្នុងមួយថ្ងៃ សម្រាប់ អាយុ ២-៣ ឆ្នាំ។ មើល ជាមួយ គ្នា ជានិច្ច ។',
+   en:'Limit screens to 1 hour per day for ages 2–3. Always watch together and choose educational content.'},
+  {icon:'📈',tkm:'ការអភិវឌ្ឍ',ten:'Milestones',ac:'#f39c12',
+   km:'នៅ អាយុ ៣ ឆ្នាំ កុមារ ភាគច្រើន និយាយ ២០០+ ពាក្យ លោត ហើយ ចូលចិត្ត លេង ធ្វើពិតប្រាកដ ។',
+   en:'By age 3, most children use 200+ words, can jump, partially dress themselves, and enjoy pretend play.'},
+];
+
+/* ================================================================
+   STATE
+================================================================ */
+let mode = 'child';
+let game = 'letters';
+let score = 0;
+let answering = false;
+let nextFn = null; // called to generate next question
+
+/* ================================================================
+   UTILS
+================================================================ */
+function rnd(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5) }
+
+function makeChoices(pool, correctIdx, labelFn){
+  const wrong = pool.map((_,i)=>i).filter(i=>i!==correctIdx);
+  const picks = shuffle(wrong).slice(0,3);
+  return shuffle([correctIdx,...picks]).map(i=>({text:labelFn(pool[i]),correct:i===correctIdx}));
+}
+
+function speak(text){
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='km-KH'; u.rate=0.8;
+  speechSynthesis.speak(u);
+}
+
+/* ================================================================
+   ANIMATIONS
+================================================================ */
+const SPARKS = ['⭐','🌟','✨','💫','🎉'];
+
+function burst(){
+  const wrap=document.getElementById('burst');
+  for(let i=0;i<22;i++){
+    const s=document.createElement('div');
+    s.className='sp';
+    s.textContent=rnd(SPARKS);
+    const angle=Math.random()*Math.PI*2;
+    const dist=120+Math.random()*160;
+    s.style.setProperty('--tx',`${Math.cos(angle)*dist}px`);
+    s.style.setProperty('--ty',`${Math.sin(angle)*dist}px`);
+    s.style.setProperty('--rot',`${-180+Math.random()*360}deg`);
+    s.style.animationDelay=`${Math.random()*0.15}s`;
+    s.style.fontSize=`${18+Math.random()*18}px`;
+    wrap.appendChild(s);
+    setTimeout(()=>s.remove(),1300);
+  }
+}
+
+function showBanner(txt){
+  const b=document.getElementById('banner');
+  b.textContent=txt;
+  b.classList.add('show');
+}
+function hideBanner(){ document.getElementById('banner').classList.remove('show') }
+
+function updateStars(){
+  document.querySelectorAll('.sstar').forEach((el,i)=>{
+    el.classList.toggle('on', i < score);
+  });
+}
+
+function showCelebration(){
+  document.getElementById('celebration').classList.add('show');
+  burst(); setTimeout(burst,400); setTimeout(burst,800);
+}
+
+function continueGame(){
+  document.getElementById('celebration').classList.remove('show');
+  score=0; updateStars();
+  if(nextFn) nextFn();
+}
+
+/* ================================================================
+   MODE SWITCH
+================================================================ */
+function setMode(m){
+  mode=m;
+  document.getElementById('btn-child').classList.toggle('active',m==='child');
+  document.getElementById('btn-parent').classList.toggle('active',m==='parent');
+  render();
+}
+
+/* ================================================================
+   MAIN RENDER
+================================================================ */
+function render(){
+  const app=document.getElementById('app');
+  app.innerHTML = mode==='child' ? childHTML() : parentHTML();
+  if(mode==='child') initGame();
+}
+
+/* ================================================================
+   CHILD MODE
+================================================================ */
+const TABS=[
+  {id:'letters', icon:'🔤', label:'អក្សរ'},
+  {id:'counting',icon:'🔢', label:'រាប់'},
+  {id:'colors',  icon:'🎨', label:'ពណ៌'},
+  {id:'shapes',  icon:'🔷', label:'រូបរាង'},
+  {id:'animals', icon:'🐘', label:'សត្វ'},
+];
+
+function childHTML(){
+  return `
+    <div class="game-tabs">
+      ${TABS.map(t=>`
+        <button class="tab-btn ${game===t.id?'active':''}" onclick="setGame('${t.id}')">
+          <span class="ti">${t.icon}</span>${t.label}
+        </button>`).join('')}
+    </div>
+    <div class="game-card" id="gc"></div>`;
+}
+
+function setGame(g){
+  game=g; score=0; answering=false; nextFn=null;
+  render();
+}
+
+function initGame(){
+  switch(game){
+    case 'letters':  showLetters();  break;
+    case 'counting': showCounting(); break;
+    case 'colors':   showColors();   break;
+    case 'shapes':   showShapes();   break;
+    case 'animals':  showAnimals();  break;
+  }
+}
+
+/* ── Letters ── */
+function showLetters(){
+  const gc=document.getElementById('gc');
+  gc.innerHTML=`
+    <div class="game-title">ចុចអក្សរ — Tap Letters</div>
+    <div class="game-hint">👆 ចុចអក្សរ ដើម្បីស្តាប់!</div>
+    <div class="letter-show" id="ls" style="opacity:0"></div>
+    <div class="letters-grid">
+      ${LETTERS.map((ch,i)=>`
+        <button class="lbtn" style="background:${LC[i%LC.length]}"
+          onclick="tapLetter('${ch}',this)">${ch}</button>`).join('')}
+    </div>`;
+}
+
+function tapLetter(ch, el){
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+  const ls=document.getElementById('ls');
+  ls.style.opacity='1';
+  ls.textContent=ch;
+  speak(ch);
+  // small star sprinkle (no score in letters mode)
+  burst();
+}
+
+/* ── Quiz helpers ── */
+function starsHTML(){
+  return `<div class="stars-row">${'⭐'.repeat(5).split('').map((_,i)=>`<span class="sstar ${i<score?'on':''}">${_}</span>`).join('')}</div>`;
+}
+
+function renderQuiz(questionHTML, questionNote, choices){
+  const gc=document.getElementById('gc');
+  gc.innerHTML=`
+    <div class="game-title q-fresh" id="qt"></div>
+    ${starsHTML()}
+    <div class="q-sub q-fresh">${questionNote}</div>
+    <div class="q-display q-fresh" id="qdis">${questionHTML}</div>
+    <div class="choices q-fresh">
+      ${choices.map((c,i)=>`
+        <button class="cbtn" style="background:${CC[i]}"
+          data-correct="${c.correct}" onclick="onAnswer(this)">${c.text}</button>`).join('')}
+    </div>`;
+}
+
+function onAnswer(btn){
+  if(answering) return;
+  answering=true;
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.add('disabled'));
+  const ok=btn.dataset.correct==='true';
+  if(ok){
+    btn.classList.add('correct-flash');
+    score++;
+    updateStars();
+    burst();
+    showBanner('ពូកែ! 🎉');
+    setTimeout(()=>{
+      hideBanner();
+      answering=false;
+      if(score>=5){ showCelebration(); }
+      else if(nextFn){ nextFn(); }
+    },1200);
+  } else {
+    btn.classList.add('wrong-flash');
+    setTimeout(()=>{
+      document.querySelector('.cbtn[data-correct="true"]').classList.add('show-correct');
+    },300);
+    setTimeout(()=>{
+      hideBanner();
+      answering=false;
+      if(nextFn) nextFn();
+    },1700);
+  }
+}
+
+/* ── Counting ── */
+function showCounting(){
+  const gc=document.getElementById('gc');
+  if(gc) gc.querySelector('.game-title') && (gc.querySelector('.game-title').textContent='រាប់ចំនួន — Count');
+  nextFn=showCounting;
+  const num=Math.floor(Math.random()*5)+1;
+  const fruit=rnd(FRUITS);
+  const fruits=Array(num).fill(fruit).join('');
+  const choices=makeChoices(NUMS, num-1, n=>n.w);
+  renderQuiz(fruits,'មានប៉ុន្មានផ្លែ?',choices);
+  document.getElementById('qt').textContent='រាប់ចំនួន — Count';
+}
+
+/* ── Colors ── */
+function showColors(){
+  nextFn=showColors;
+  const ci=Math.floor(Math.random()*COLORS.length);
+  const col=COLORS[ci];
+  const question=`<div class="color-circle" style="background:${col.hex}"></div>`;
+  const choices=makeChoices(COLORS, ci, c=>c.km);
+  renderQuiz(question,'ពណ៌អ្វី?',choices);
+  document.getElementById('qt').textContent='ស្គាល់ពណ៌ — Colors';
+}
+
+/* ── Shapes ── */
+function showShapes(){
+  nextFn=showShapes;
+  const si=Math.floor(Math.random()*SHAPES.length);
+  const sh=SHAPES[si];
+  const shapeColors=['#ff6b6b','#3498db','#27ae60','#e67e22','#9b59b6','#e91e8c'];
+  const sc=rnd(shapeColors);
+  const question=`<div class="shape-wrap"><svg viewBox="0 0 140 140">${sh.svg(sc)}</svg></div>`;
+  const choices=makeChoices(SHAPES, si, s=>s.km);
+  renderQuiz(question,'រូបរាងអ្វី?',choices);
+  document.getElementById('qt').textContent='ស្គាល់រូបរាង — Shapes';
+}
+
+/* ── Animals ── */
+function showAnimals(){
+  nextFn=showAnimals;
+  const ai=Math.floor(Math.random()*ANIMALS.length);
+  const ani=ANIMALS[ai];
+  const question=`<span class="animal-big">${ani.e}</span>`;
+  const choices=makeChoices(ANIMALS, ai, a=>a.km);
+  renderQuiz(question,'សត្វអ្វី?',choices);
+  document.getElementById('qt').textContent='ស្គាល់សត្វ — Animals';
+}
+
+/* ================================================================
+   PARENT MODE
+================================================================ */
+function parentHTML(){
+  return `
+    <div class="parent-head">💡 គន្លឹះ​សម្រាប់​ឪពុក​ម្ដាយ — Parenting Tips</div>
+    <div class="cards-grid">
+      ${PCARDS.map(c=>`
+        <div class="pcard" style="--ac:${c.ac}">
+          <span class="pcard-icon">${c.icon}</span>
+          <div class="pcard-tkm">${c.tkm}</div>
+          <div class="pcard-ten">${c.ten}</div>
+          <div class="pcard-km">${c.km}</div>
+          <div class="pcard-en">${c.en}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+/* ================================================================
+   BOOT
+================================================================ */
+render();
+</script>
+</body>
+</html>
